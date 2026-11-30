@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Zimpi/dryl-bot",
+  "title": "DRYL Bot for Discord",
+  "description": "Manage a Discord server's knowledge base, embeds, ticket panels, roles and channels with DRYL Bot.",
+  "version": "1.0.0",
+  "websiteUrl": "https://discordbot.dryl.dev",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://discordbot.dryl.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Access key of your Discord server, created in the DRYL Bot dashboard under MCP (Premium).",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {access_key}",
+          "variables": {
+            "access_key": {
+              "description": "The key starting with dryl_mcp_, shown once when you create it in the dashboard.",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "dryl_mcp_..."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
